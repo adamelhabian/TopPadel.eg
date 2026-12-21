@@ -8,8 +8,9 @@ import {
   MapPin,
 } from 'lucide-react'
 import heroCourtImg from '../assets/padel-court-hero.jpg'
-import { AnchorButton } from '../components/ui/Button'
+import { AnchorButton, ButtonLink } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
+import { useCustomerFlow } from '../context/customerFlow'
 import { useLanguage } from '../context/language'
 import { HomeFooter } from '../features/home/components/HomeFooter'
 import { HomeHeader } from '../features/home/components/HomeHeader'
@@ -17,7 +18,9 @@ import { homeContent } from '../features/home/homeContent'
 
 export function HomePage() {
   const { lang } = useLanguage()
+  const { customer } = useCustomerFlow()
   const copy = homeContent[lang]
+  const bookRoute = customer?.verified ? '/booking' : '/details'
 
   useEffect(() => {
     document.title = copy.pageTitle
@@ -46,14 +49,14 @@ export function HomePage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-md w-full sm:w-auto pt-xs">
-                <AnchorButton
-                  href="#pricing"
+                <ButtonLink
+                  to={bookRoute}
                   variant="primary"
                   className="w-full sm:w-auto px-2xl"
                 >
                   <Calendar className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>{copy.ctaBookNow}</span>
-                </AnchorButton>
+                </ButtonLink>
 
                 <AnchorButton
                   href="#how-it-works"
@@ -233,13 +236,13 @@ export function HomePage() {
           </div>
 
           <div className="flex justify-center pt-sm">
-            <AnchorButton
-              href="#pricing"
+            <ButtonLink
+              to={bookRoute}
               variant="primary"
               className="w-full sm:w-auto px-2xl"
             >
               <span>{copy.ctaBookNow}</span>
-            </AnchorButton>
+            </ButtonLink>
           </div>
         </section>
       </main>

@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { BrandLogo } from '../../../components/BrandLogo'
 import { LanguageToggle } from '../../../components/LanguageToggle'
 import { ButtonLink } from '../../../components/ui/Button'
+import { useCustomerFlow } from '../../../context/customerFlow'
 import type { HomeCopy } from '../homeContent'
 
 interface HomeHeaderProps {
@@ -11,6 +13,8 @@ interface HomeHeaderProps {
 
 export function HomeHeader({ copy }: HomeHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { customer } = useCustomerFlow()
+  const bookRoute = customer?.verified ? '/booking' : '/details'
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -43,19 +47,19 @@ export function HomeHeader({ copy }: HomeHeaderProps) {
           >
             {copy.navHow}
           </a>
-          <a
-            href="#contact"
+          <Link
+            to="/account"
             className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navMyBookings}
-          </a>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-sm shrink-0">
           <LanguageToggle />
 
           <ButtonLink
-            to="/home#pricing"
+            to={bookRoute}
             variant="primary"
             size="compact"
             className="hidden sm:inline-flex"
@@ -105,13 +109,13 @@ export function HomeHeader({ copy }: HomeHeaderProps) {
           >
             {copy.navHow}
           </a>
-          <a
-            href="#contact"
+          <Link
+            to="/account"
             onClick={closeMenu}
             className="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navMyBookings}
-          </a>
+          </Link>
         </nav>
       )}
     </header>
