@@ -178,11 +178,20 @@ export function CustomerFlowProvider({ children }: { children: ReactNode }) {
 
   const setReceipt = useCallback(
     (fileName: string | null, previewUrl: string | null) => {
-      setDraft((prev) => ({
-        ...prev,
-        receiptFileName: fileName,
-        receiptPreviewUrl: previewUrl,
-      }))
+      setDraft((prev) => {
+        if (
+          prev.receiptPreviewUrl &&
+          prev.receiptPreviewUrl !== previewUrl &&
+          prev.receiptPreviewUrl.startsWith('blob:')
+        ) {
+          URL.revokeObjectURL(prev.receiptPreviewUrl)
+        }
+        return {
+          ...prev,
+          receiptFileName: fileName,
+          receiptPreviewUrl: previewUrl,
+        }
+      })
     },
     [],
   )
@@ -192,13 +201,21 @@ export function CustomerFlowProvider({ children }: { children: ReactNode }) {
       setBookings((prev) => [booking, ...prev])
       setPayments((prev) => [payment, ...prev])
       setActiveBookingId(booking.id)
-      setDraft((prev) => ({
-        ...prev,
-        holdExpiresAt: null,
-        transactionRef: '',
-        receiptFileName: null,
-        receiptPreviewUrl: null,
-      }))
+      setDraft((prev) => {
+        if (
+          prev.receiptPreviewUrl &&
+          prev.receiptPreviewUrl.startsWith('blob:')
+        ) {
+          URL.revokeObjectURL(prev.receiptPreviewUrl)
+        }
+        return {
+          ...prev,
+          holdExpiresAt: null,
+          transactionRef: '',
+          receiptFileName: null,
+          receiptPreviewUrl: null,
+        }
+      })
     },
     [],
   )

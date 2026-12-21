@@ -78,7 +78,9 @@ export function OtpVerificationPage() {
   useEffect(() => {
     if (!customer) {
       navigate('/details', { replace: true })
+      return
     }
+    inputsRef.current[0]?.focus()
   }, [customer, navigate])
 
   useEffect(() => {

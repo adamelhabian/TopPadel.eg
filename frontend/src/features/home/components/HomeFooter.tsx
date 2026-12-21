@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BrandLogo } from '../../../components/BrandLogo'
 import { useCustomerFlow } from '../../../context/customerFlow'
+import { useLanguage } from '../../../context/language'
 import type { HomeCopy } from '../homeContent'
 
 interface HomeFooterProps {
@@ -9,6 +11,8 @@ interface HomeFooterProps {
 
 export function HomeFooter({ copy }: HomeFooterProps) {
   const { customer } = useCustomerFlow()
+  const { lang } = useLanguage()
+  const [privacyNotice, setPrivacyNotice] = useState(false)
   const bookRoute = customer?.verified ? '/booking' : '/details'
   return (
     <footer id="contact" className="w-full bg-light-secondary text-light-on-secondary">
@@ -50,12 +54,20 @@ export function HomeFooter({ copy }: HomeFooterProps) {
           >
             {copy.ctaBook}
           </Link>
-          <a
-            href="#privacy"
-            className="font-body text-body-sm text-light-on-secondary/80 hover:text-light-on-secondary transition-colors duration-state-change"
+          <button
+            type="button"
+            onClick={() => setPrivacyNotice((prev) => !prev)}
+            className="text-start font-body text-body-sm text-light-on-secondary/80 hover:text-light-on-secondary transition-colors duration-state-change cursor-pointer"
           >
             {copy.privacyLink}
-          </a>
+          </button>
+          {privacyNotice && (
+            <p className="font-body text-body-sm text-light-on-secondary/70 border-t border-light-on-secondary/20 pt-xs">
+              {lang === 'ar'
+                ? 'سياسة الخصوصية والشروط الكاملة قيد الإعداد من إدارة النادي.'
+                : 'Full privacy policy and terms will be published by club management.'}
+            </p>
+          )}
         </div>
       </div>
     </footer>

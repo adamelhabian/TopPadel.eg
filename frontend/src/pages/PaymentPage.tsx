@@ -69,10 +69,19 @@ export function PaymentPage() {
   const { lang } = useLanguage()
   const t = copy[lang]
   const navigate = useNavigate()
-  const { draft, setPaymentMethod, setTransactionRef, startOrRefreshHold } =
-    useCustomerFlow()
+  const {
+    customer,
+    draft,
+    setPaymentMethod,
+    setTransactionRef,
+    startOrRefreshHold,
+  } = useCustomerFlow()
 
   const [copied, setCopied] = useState(false)
+  const [copyFailed, setCopyFailed] = useState(false)
+  const [holdExpired, setHoldExpired] = useState(() =>
+    Boolean(draft.holdExpiresAt && draft.holdExpiresAt <= Date.now()),
+  )
 
   const selectedCourt =
     CLUB_CONFIG.courts.find((c) => c.id === draft.courtId) ??
@@ -88,17 +97,27 @@ export function PaymentPage() {
   }, [t.pageTitle])
 
   useEffect(() => {
-    startOrRefreshHold()
-  }, [startOrRefreshHold])
+    if (!customer?.verified) {
+      navigate('/details', { replace: true })
+      return
+    }
+    if (!draft.holdExpiresAt) {
+      startOrRefreshHold()
+    }
+  }, [customer?.verified, draft.holdExpiresAt, navigate, startOrRefreshHold])
 
   const handleCopy = async (value: string) => {
+    const cleanValue = value.trim()
     try {
-      await navigator.clipboard.writeText(value)
+      await navigator.clipboard.writeText(cleanValue)
+      setCopyFailed(false)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
     } catch {
-      // Clipboard API may fail in insecure contexts; still show feedback
+      setCopied(false)
+      setCopyFailed(true)
+      window.setTimeout(() => setCopyFailed(false), 2500)
     }
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 2000)
   }
 
   const isInstapay = draft.paymentMethod === 'instapay'
@@ -118,7 +137,26 @@ export function PaymentPage() {
         <HoldCountdownBanner
           expiresAt={draft.holdExpiresAt}
           variant="compact"
+          onExpire={() => setHoldExpired(true)}
         />
+        {holdExpired && (
+          <Alert variant="error">
+            <div className="flex flex-wrap items-center justify-between gap-sm">
+              <span>
+                {lang === 'ar'
+                  ? 'انتهت مهلة الحجز المؤقت. من فضلك ارجع لاختيار معاد جديد.'
+                  : 'Your temporary hold expired. Please return to select a slot again.'}
+              </span>
+              <button
+                type="button"
+                onClick={() => navigate('/booking')}
+                className="font-label text-label-md underline cursor-pointer shrink-0"
+              >
+                {lang === 'ar' ? 'الرجوع للحجز' : 'Back to Booking'}
+              </button>
+            </div>
+          </Alert>
+        )}
 
         {/* Amount Due Banner */}
         <Card className="shadow-none flex flex-wrap items-center justify-between gap-md">
@@ -290,6 +328,13 @@ export function PaymentPage() {
           )}
 
           {copied && <Alert variant="success">{t.copiedMsg}</Alert>}
+          {copyFailed && (
+            <Alert variant="warning">
+              {lang === 'ar'
+                ? 'تعذر النسخ التلقائي — من فضلك انسخ الرقم يدوياً.'
+                : 'Auto-copy unavailable — please copy the number manually.'}
+            </Alert>
+          )}
 
           <InputField
             id="paymentRefInput"
@@ -305,6 +350,7 @@ export function PaymentPage() {
 
           <Button
             type="button"
+            disabled={holdExpired}
             onClick={() => navigate('/upload-proof')}
             className="w-full"
           >

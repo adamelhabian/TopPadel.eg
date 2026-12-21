@@ -67,6 +67,7 @@ export function getBookingDateOptions(today = new Date()): DateOption[] {
 export function getMockTimeSlots(
   dateIso: string,
   courtId: string,
+  existingBookings: BookingRecord[] = [],
 ): TimeSlotOption[] {
   const { openHour, closeHour } = CLUB_CONFIG.operatingHours
   const { peakStartHour, peakEndHour } = CLUB_CONFIG.pricing
@@ -81,6 +82,21 @@ export function getMockTimeSlots(
     else if (hour === 20) status = 'booked'
     else if (hour === 21) status = 'unavailable'
     else if (seed % 2 === 0 && hour === 15) status = 'booked'
+
+    // Reflect submitted/active customer bookings on this date & court to prevent double-booking
+    for (const bk of existingBookings) {
+      if (
+        bk.date === dateIso &&
+        bk.courtId === courtId &&
+        hour >= bk.startHour &&
+        hour < bk.startHour + bk.durationHours
+      ) {
+        if (bk.status === 'confirmed') status = 'booked'
+        else if (bk.status === 'pending' || bk.status === 'review') {
+          if (status !== 'booked') status = 'held'
+        }
+      }
+    }
 
     const period = hour >= peakStartHour && hour < peakEndHour ? 'peak' : 'off-peak'
     slots.push({ hour, status, period })

@@ -100,9 +100,11 @@ export function BookingPage() {
   const { lang } = useLanguage()
   const t = copy[lang]
   const navigate = useNavigate()
-  const { draft, updateDraft, startOrRefreshHold } = useCustomerFlow()
+  const { customer, bookings, draft, updateDraft, startOrRefreshHold, clearHold } =
+    useCustomerFlow()
 
   const [overlapError, setOverlapError] = useState(false)
+  const [holdExpired, setHoldExpired] = useState(false)
 
   const dateOptions = useMemo(() => getBookingDateOptions(), [])
   const hasMultipleCourts = CLUB_CONFIG.courts.length > 1
@@ -111,8 +113,8 @@ export function BookingPage() {
     CLUB_CONFIG.courts[0]
 
   const slots = useMemo(
-    () => getMockTimeSlots(draft.date, draft.courtId),
-    [draft.date, draft.courtId],
+    () => getMockTimeSlots(draft.date, draft.courtId, bookings),
+    [draft.date, draft.courtId, bookings],
   )
 
   const pricing = useMemo(
@@ -131,11 +133,15 @@ export function BookingPage() {
   }, [t.pageTitle])
 
   useEffect(() => {
+    if (!customer?.verified) {
+      navigate('/details', { replace: true })
+      return
+    }
     startOrRefreshHold()
-  }, [startOrRefreshHold])
+  }, [customer?.verified, navigate, startOrRefreshHold])
 
   const handleDateSelect = (iso: string) => {
-    const nextSlots = getMockTimeSlots(iso, draft.courtId)
+    const nextSlots = getMockTimeSlots(iso, draft.courtId, bookings)
     const fallbackStart = canBookDuration(
       nextSlots,
       draft.startHour,
@@ -149,7 +155,7 @@ export function BookingPage() {
   }
 
   const handleCourtSelect = (courtId: string) => {
-    const nextSlots = getMockTimeSlots(draft.date, courtId)
+    const nextSlots = getMockTimeSlots(draft.date, courtId, bookings)
     const fallbackStart = canBookDuration(
       nextSlots,
       draft.startHour,
@@ -160,6 +166,14 @@ export function BookingPage() {
         draft.startHour)
     setOverlapError(false)
     updateDraft({ courtId, startHour: fallbackStart })
+  }
+
+  const handleRenewHold = () => {
+    clearHold()
+    setHoldExpired(false)
+    updateDraft({
+      holdExpiresAt: Date.now() + CLUB_CONFIG.holdDurationMinutes * 60 * 1000,
+    })
   }
 
   const handleDurationSelect = (duration: 1 | 2 | 3) => {
@@ -505,7 +519,29 @@ export function BookingPage() {
 
         {/* Sticky Sidebar: Hold Banner + Price Summary */}
         <aside className="flex flex-col gap-lg lg:sticky lg:top-24">
-          <HoldCountdownBanner expiresAt={draft.holdExpiresAt} variant="full" />
+          <HoldCountdownBanner
+            expiresAt={draft.holdExpiresAt}
+            variant="full"
+            onExpire={() => setHoldExpired(true)}
+          />
+          {holdExpired && (
+            <Alert variant="warning">
+              <div className="flex flex-col gap-sm">
+                <span>
+                  {lang === 'ar'
+                    ? 'انتهت مهلة الحجز المؤقت. اضغط لتجديد الحجز المؤقت قبل المتابعة.'
+                    : 'Your temporary hold expired. Renew the hold before continuing.'}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleRenewHold}
+                  className="self-start font-label text-label-md underline cursor-pointer"
+                >
+                  {lang === 'ar' ? 'تجديد المهلة (10 دقائق)' : 'Renew hold (10 min)'}
+                </button>
+              </div>
+            </Alert>
+          )}
 
           <Card className="flex flex-col gap-lg">
             <header className="flex items-center justify-between gap-sm border-b border-light-outline-variant pb-md">
@@ -612,7 +648,12 @@ export function BookingPage() {
               </div>
             </div>
 
-            <Button type="button" onClick={handleContinue} className="w-full">
+            <Button
+              type="button"
+              onClick={handleContinue}
+              disabled={!isSelectionValid || holdExpired}
+              className="w-full"
+            >
               <span>{t.ctaPay}</span>
               <CreditCard className="w-5 h-5 shrink-0" aria-hidden="true" />
             </Button>

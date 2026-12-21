@@ -80,6 +80,7 @@ export function UploadProofPage() {
   const t = copy[lang]
   const navigate = useNavigate()
   const {
+    customer,
     draft,
     setTransactionRef,
     setReceipt,
@@ -90,6 +91,9 @@ export function UploadProofPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submittedBookingId, setSubmittedBookingId] = useState<string | null>(
     null,
+  )
+  const [holdExpired, setHoldExpired] = useState(() =>
+    Boolean(draft.holdExpiresAt && draft.holdExpiresAt <= Date.now()),
   )
 
   const selectedCourt =
@@ -104,6 +108,12 @@ export function UploadProofPage() {
   useEffect(() => {
     document.title = t.pageTitle
   }, [t.pageTitle])
+
+  useEffect(() => {
+    if (!customer?.verified && !submittedBookingId) {
+      navigate('/details', { replace: true })
+    }
+  }, [customer?.verified, navigate, submittedBookingId])
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -133,6 +143,15 @@ export function UploadProofPage() {
   }
 
   const handleSubmit = async () => {
+    if (draft.holdExpiresAt && draft.holdExpiresAt <= Date.now()) {
+      setHoldExpired(true)
+      setUploadError(
+        lang === 'ar'
+          ? 'انتهت مهلة الحجز المؤقت قبل رفع الإيصال. من فضلك ارجع لاختيار معاد جديد.'
+          : 'The temporary hold expired before proof submission. Please return and pick a new slot.',
+      )
+      return
+    }
     if (!draft.receiptFileName) {
       setUploadError(t.missingFileErr)
       return
@@ -173,10 +192,31 @@ export function UploadProofPage() {
 
       <main className="flex-1 w-full max-w-2xl mx-auto px-lg sm:px-xl py-xl flex flex-col gap-lg">
         {!isSubmitted && (
-          <HoldCountdownBanner
-            expiresAt={draft.holdExpiresAt}
-            variant="compact"
-          />
+          <>
+            <HoldCountdownBanner
+              expiresAt={draft.holdExpiresAt}
+              variant="compact"
+              onExpire={() => setHoldExpired(true)}
+            />
+            {holdExpired && (
+              <Alert variant="error">
+                <div className="flex flex-wrap items-center justify-between gap-sm">
+                  <span>
+                    {lang === 'ar'
+                      ? 'انتهت مهلة الحجز المؤقت قبل إرسال الإيصال. من فضلك ارجع لاختيار معاد جديد.'
+                      : 'Hold expired before submitting proof. Please pick a new slot.'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/booking')}
+                    className="font-label text-label-md underline cursor-pointer shrink-0"
+                  >
+                    {lang === 'ar' ? 'الرجوع للحجز' : 'Back to Booking'}
+                  </button>
+                </div>
+              </Alert>
+            )}
+          </>
         )}
 
         <Card className="flex flex-col gap-lg">
@@ -337,7 +377,7 @@ export function UploadProofPage() {
 
               <Button
                 type="button"
-                disabled={submitting}
+                disabled={submitting || holdExpired}
                 onClick={handleSubmit}
                 className={`w-full ${submitting ? 'bg-light-primary-dark cursor-wait' : ''}`}
               >
