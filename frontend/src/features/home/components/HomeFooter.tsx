@@ -1,0 +1,59 @@
+import { BrandLogo } from '../../../components/BrandLogo'
+import type { HomeCopy } from '../homeContent'
+
+interface HomeFooterProps {
+  copy: HomeCopy
+}
+
+export function HomeFooter({ copy }: HomeFooterProps) {
+  return (
+    <footer id="contact" className="w-full bg-light-secondary text-light-on-secondary">
+      <div className="max-w-6xl mx-auto px-lg sm:px-xl py-2xl grid grid-cols-1 md:grid-cols-3 gap-xl">
+        <div className="flex flex-col gap-sm items-start">
+          <div className="bg-light-surface-container-lowest p-sm rounded-md inline-flex">
+            <BrandLogo imgClassName="h-10 w-auto object-contain" />
+          </div>
+          <p className="font-body text-body-sm text-light-on-secondary/80">
+            {copy.footerTagline}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-sm">
+          <h3 className="font-headline text-title-md text-light-on-secondary">
+            {copy.contactTitle}
+          </h3>
+          <p className="font-body text-body-sm text-light-on-secondary/80">
+            <span>{copy.phoneLabel}</span>{' '}
+            <span dir="ltr" className="font-mono inline-block mx-xs tabular-nums">
+              {copy.phoneValue}
+            </span>
+          </p>
+          <p className="font-body text-body-sm text-light-on-secondary/80">
+            <span>{copy.emailLabel}</span>{' '}
+            <span dir="ltr" className="font-mono inline-block mx-xs">
+              {copy.emailValue}
+            </span>
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-sm">
+          <h3 className="font-headline text-title-md text-light-on-secondary">
+            {copy.linksTitle}
+          </h3>
+          <a
+            href="#pricing"
+            className="font-body text-body-sm text-light-on-secondary/80 hover:text-light-on-secondary transition-colors duration-state-change"
+          >
+            {copy.ctaBook}
+          </a>
+          <a
+            href="#privacy"
+            className="font-body text-body-sm text-light-on-secondary/80 hover:text-light-on-secondary transition-colors duration-state-change"
+          >
+            {copy.privacyLink}
+          </a>
+        </div>
+      </div>
+    </footer>
+  )
+}

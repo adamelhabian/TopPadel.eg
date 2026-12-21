@@ -168,3 +168,34 @@
     display: none !important;
   }
 }
+
+@keyframes splashLogoSequence {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+
+.splash-logo-animate {
+  animation: splashLogoSequence 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo-animate {
+    animation: none;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
