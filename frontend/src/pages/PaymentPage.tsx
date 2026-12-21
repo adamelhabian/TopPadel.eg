@@ -133,7 +133,7 @@ export function PaymentPage() {
         logoHeightClass="h-9"
       />
 
-      <main className="flex-1 w-full max-w-3xl mx-auto px-lg sm:px-xl py-xl flex flex-col gap-xl">
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
         <HoldCountdownBanner
           expiresAt={draft.holdExpiresAt}
           variant="compact"
@@ -141,7 +141,7 @@ export function PaymentPage() {
         />
         {holdExpired && (
           <Alert variant="error">
-            <div className="flex flex-wrap items-center justify-between gap-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span>
                 {lang === 'ar'
                   ? 'انتهت مهلة الحجز المؤقت. من فضلك ارجع لاختيار معاد جديد.'
@@ -159,8 +159,8 @@ export function PaymentPage() {
         )}
 
         {/* Amount Due Banner */}
-        <Card className="shadow-none flex flex-wrap items-center justify-between gap-md">
-          <div className="flex flex-col gap-xs">
+        <Card className="shadow-none flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col gap-1">
             <span className="font-label text-label-md text-light-on-surface-variant">
               {t.amountDueLabel} ({pricing.depositPercent}%)
             </span>
@@ -174,7 +174,7 @@ export function PaymentPage() {
               {t.remainingNote(remainingFormatted)}
             </span>
           </div>
-          <div className="flex flex-col gap-xs text-end">
+          <div className="flex flex-col gap-1 text-end">
             <span className="font-body text-body-sm text-light-on-surface-variant">
               {selectedCourt.shortName} • {draft.date}
             </span>
@@ -188,8 +188,8 @@ export function PaymentPage() {
         </Card>
 
         {/* Payment Method Selection */}
-        <Card className="shadow-none flex flex-col gap-lg">
-          <header className="flex flex-col gap-xs">
+        <Card className="shadow-none flex flex-col gap-4">
+          <header className="flex flex-col gap-1">
             <h1 className="font-headline text-headline-lg-mobile text-light-on-surface">
               {t.heading}
             </h1>
@@ -198,12 +198,12 @@ export function PaymentPage() {
             </p>
           </header>
 
-          <div className="grid grid-cols-2 gap-md">
+          <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               aria-pressed={isInstapay}
               onClick={() => setPaymentMethod('instapay')}
-              className={`p-lg rounded-md flex items-center justify-center gap-sm font-headline text-title-md text-light-on-surface cursor-pointer transition-colors duration-state-change ${
+              className={`p-4 rounded-md flex items-center justify-center gap-2 font-headline text-title-md text-light-on-surface cursor-pointer transition-colors duration-state-change ${
                 isInstapay
                   ? 'border-2 border-light-primary bg-light-primary-container/30'
                   : 'border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary'
@@ -220,7 +220,7 @@ export function PaymentPage() {
               type="button"
               aria-pressed={!isInstapay}
               onClick={() => setPaymentMethod('vodafone_cash')}
-              className={`p-lg rounded-md flex items-center justify-center gap-sm font-headline text-title-md text-light-on-surface cursor-pointer transition-colors duration-state-change ${
+              className={`p-4 rounded-md flex items-center justify-center gap-2 font-headline text-title-md text-light-on-surface cursor-pointer transition-colors duration-state-change ${
                 !isInstapay
                   ? 'border-2 border-light-primary bg-light-primary-container/30'
                   : 'border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary'
@@ -236,8 +236,8 @@ export function PaymentPage() {
 
           {/* Method Details Panel */}
           {isInstapay ? (
-            <div className="p-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-md">
-              <div className="flex items-center justify-between gap-sm flex-wrap">
+            <div className="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="font-label text-label-md text-light-on-surface-variant">
                   {t.accountNameLabel}
                 </span>
@@ -246,7 +246,7 @@ export function PaymentPage() {
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-sm p-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+              <div className="flex items-center justify-between gap-2 p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
                 <div className="flex flex-col min-w-0">
                   <span className="font-label text-label-sm text-light-on-surface-variant">
                     {t.instapayIdLabel}
@@ -263,14 +263,14 @@ export function PaymentPage() {
                   onClick={() =>
                     handleCopy(CLUB_CONFIG.paymentAccounts.instapay.accountValue)
                   }
-                  className="inline-flex items-center gap-xs px-md py-sm rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md cursor-pointer hover:opacity-90 transition-opacity shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md cursor-pointer hover:opacity-90 transition-opacity shrink-0"
                 >
                   <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t.copy}</span>
                 </button>
               </div>
 
-              <div className="flex flex-col gap-xs">
+              <div className="flex flex-col gap-1">
                 <span className="font-label text-label-md text-light-on-surface">
                   {t.instructionsTitle}
                 </span>
@@ -280,8 +280,8 @@ export function PaymentPage() {
               </div>
             </div>
           ) : (
-            <div className="p-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-md">
-              <div className="flex items-center justify-between gap-sm flex-wrap">
+            <div className="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="font-label text-label-md text-light-on-surface-variant">
                   {t.walletNameLabel}
                 </span>
@@ -290,7 +290,7 @@ export function PaymentPage() {
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-sm p-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+              <div className="flex items-center justify-between gap-2 p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
                 <div className="flex flex-col min-w-0">
                   <span className="font-label text-label-sm text-light-on-surface-variant">
                     {t.vfNumberLabel}
@@ -309,14 +309,14 @@ export function PaymentPage() {
                       CLUB_CONFIG.paymentAccounts.vodafoneCash.walletNumber,
                     )
                   }
-                  className="inline-flex items-center gap-xs px-md py-sm rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md cursor-pointer hover:opacity-90 transition-opacity shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md cursor-pointer hover:opacity-90 transition-opacity shrink-0"
                 >
                   <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t.copy}</span>
                 </button>
               </div>
 
-              <div className="flex flex-col gap-xs">
+              <div className="flex flex-col gap-1">
                 <span className="font-label text-label-md text-light-on-surface">
                   {t.instructionsTitle}
                 </span>

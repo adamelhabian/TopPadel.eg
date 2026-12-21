@@ -33,9 +33,9 @@ export function HomePage() {
       <main id="top" className="flex-1 w-full">
         {/* Hero Section */}
         <section className="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
-          <div className="max-w-6xl mx-auto px-lg sm:px-xl py-2xl lg:py-3xl grid grid-cols-1 lg:grid-cols-2 gap-xl lg:gap-2xl items-center">
-            <div className="flex flex-col gap-lg items-start">
-              <div className="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
+            <div className="flex flex-col gap-4 items-start">
+              <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container">
                 <Activity className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="font-label text-label-md">{copy.heroBadge}</span>
               </div>
@@ -48,11 +48,11 @@ export function HomePage() {
                 {copy.heroSubtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-md w-full sm:w-auto pt-xs">
+              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto pt-1">
                 <ButtonLink
                   to={bookRoute}
                   variant="primary"
-                  className="w-full sm:w-auto px-2xl"
+                  className="w-full sm:w-auto px-8"
                 >
                   <Calendar className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>{copy.ctaBookNow}</span>
@@ -83,9 +83,9 @@ export function HomePage() {
         {/* Location, Opening Hours & Court Info */}
         <section
           id="court-info"
-          className="max-w-6xl mx-auto px-lg sm:px-xl py-2xl flex flex-col gap-xl"
+          className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6"
         >
-          <header className="flex flex-col gap-xs">
+          <header className="flex flex-col gap-1">
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
               {copy.venueHeading}
             </h2>
@@ -94,8 +94,8 @@ export function HomePage() {
             </p>
           </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
-            <Card className="h-full flex flex-col gap-md">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <Card className="h-full flex flex-col gap-3">
               <div className="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
                 <MapPin className="w-5 h-5" aria-hidden="true" />
               </div>
@@ -107,14 +107,14 @@ export function HomePage() {
               </p>
               <a
                 href="#contact"
-                className="mt-auto inline-flex items-center gap-xs font-label text-label-md text-light-primary hover:underline"
+                className="mt-auto inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline"
               >
                 <span>{copy.locAction}</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
             </Card>
 
-            <Card className="h-full flex flex-col gap-md">
+            <Card className="h-full flex flex-col gap-3">
               <div className="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
                 <Clock className="w-5 h-5" aria-hidden="true" />
               </div>
@@ -129,7 +129,7 @@ export function HomePage() {
               </span>
             </Card>
 
-            <Card className="h-full flex flex-col gap-md">
+            <Card className="h-full flex flex-col gap-3">
               <div className="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
                 <Landmark className="w-5 h-5" aria-hidden="true" />
               </div>
@@ -151,8 +151,8 @@ export function HomePage() {
           id="pricing"
           className="w-full bg-light-surface-container-low border-y border-light-outline-variant"
         >
-          <div className="max-w-6xl mx-auto px-lg sm:px-xl py-2xl flex flex-col gap-xl">
-            <header className="flex flex-col gap-xs">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
+            <header className="flex flex-col gap-1">
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
                 {copy.pricingHeading}
               </h2>
@@ -161,13 +161,13 @@ export function HomePage() {
               </p>
             </header>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
-              <Card className="h-full shadow-none flex flex-col gap-md">
-                <div className="flex items-center justify-between gap-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+              <Card className="h-full shadow-none flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="font-headline text-title-lg text-light-on-surface">
                     {copy.offPeakTitle}
                   </h3>
-                  <span className="px-md py-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md shrink-0">
+                  <span className="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md shrink-0">
                     {copy.offPeakTime}
                   </span>
                 </div>
@@ -182,12 +182,12 @@ export function HomePage() {
                 </p>
               </Card>
 
-              <Card className="h-full shadow-none flex flex-col gap-md">
-                <div className="flex items-center justify-between gap-sm">
+              <Card className="h-full shadow-none flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="font-headline text-title-lg text-light-on-surface">
                     {copy.peakTitle}
                   </h3>
-                  <span className="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md shrink-0">
+                  <span className="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md shrink-0">
                     {copy.peakTime}
                   </span>
                 </div>
@@ -208,9 +208,9 @@ export function HomePage() {
         {/* How Booking Works */}
         <section
           id="how-it-works"
-          className="max-w-6xl mx-auto px-lg sm:px-xl py-2xl flex flex-col gap-xl"
+          className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6"
         >
-          <header className="flex flex-col gap-xs">
+          <header className="flex flex-col gap-1">
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
               {copy.howHeading}
             </h2>
@@ -219,9 +219,9 @@ export function HomePage() {
             </p>
           </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             {copy.steps.map((step) => (
-              <Card key={step.number} className="h-full shadow-none flex flex-col gap-md">
+              <Card key={step.number} className="h-full shadow-none flex flex-col gap-3">
                 <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-mono text-label-lg tabular-nums shrink-0">
                   {step.number}
                 </span>
@@ -235,11 +235,11 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="flex justify-center pt-sm">
+          <div className="flex justify-center pt-2">
             <ButtonLink
               to={bookRoute}
               variant="primary"
-              className="w-full sm:w-auto px-2xl"
+              className="w-full sm:w-auto px-8"
             >
               <span>{copy.ctaBookNow}</span>
             </ButtonLink>

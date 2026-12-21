@@ -43,7 +43,7 @@ export function Alert({
   return (
     <div
       role={computedRole}
-      className={`flex items-start gap-sm p-md rounded-md border ${variantClasses[variant]} ${className}`}
+      className={`flex items-start gap-2 p-3 rounded-md border ${variantClasses[variant]} ${className}`}
     >
       {icon ?? defaultIcons[variant]}
       <div className="flex-1 min-w-0 font-body text-body-sm">{children}</div>

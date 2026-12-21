@@ -25,8 +25,8 @@ export function InputField({
   const describedBy = error ? errorId : hint ? hintId : undefined
 
   return (
-    <div className="flex flex-col gap-sm w-full">
-      <div className="flex items-center justify-between gap-sm">
+    <div className="flex flex-col gap-2 w-full">
+      <div className="flex items-center justify-between gap-2">
         <label
           htmlFor={id}
           className="font-label text-label-lg text-light-on-surface"
@@ -44,7 +44,7 @@ export function InputField({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`w-full min-h-12 px-lg py-md rounded-md bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant/50 focus:outline-none focus:ring-2 transition-colors duration-state-change ${
+        className={`w-full min-h-12 px-4 py-3 rounded-md bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant/50 focus:outline-none focus:ring-2 transition-colors duration-state-change ${
           error
             ? 'border-2 border-light-error focus:border-light-error focus:ring-light-error/20'
             : 'border border-light-outline-variant focus:border-light-primary focus:ring-light-primary/20'
@@ -60,7 +60,7 @@ export function InputField({
         <span
           id={errorId}
           role="alert"
-          className="font-body text-body-sm text-light-error flex items-center gap-xs"
+          className="font-body text-body-sm text-light-error flex items-center gap-1"
         >
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>

@@ -161,16 +161,16 @@ export function OtpVerificationPage() {
   const formattedCountdown = `00:${String(secondsLeft).padStart(2, '0')}`
 
   return (
-    <div className="min-h-screen w-full flex flex-col justify-between px-lg py-xl max-w-md mx-auto">
+    <div className="min-h-screen w-full flex flex-col justify-between px-4 py-6 max-w-md mx-auto">
       <UtilityBar backTo="/details" backLabel={t.changePhone} />
 
-      <main className="my-xl flex flex-col gap-lg">
-        <Card className="flex flex-col gap-xl">
-          <div className="py-md px-lg flex justify-center">
+      <main className="my-6 flex flex-col gap-4">
+        <Card className="flex flex-col gap-6">
+          <div className="py-3 px-4 flex justify-center">
             <BrandLogo imgClassName="h-20 w-auto object-contain" />
           </div>
 
-          <header className="flex flex-col gap-xs text-center">
+          <header className="flex flex-col gap-1 text-center">
             <h1 className="font-headline text-headline-lg-mobile text-light-on-surface text-balance">
               {t.heading}
             </h1>
@@ -178,7 +178,7 @@ export function OtpVerificationPage() {
               <span className="block">{t.sentTo}</span>
               <span
                 dir="ltr"
-                className="font-mono text-body-lg tabular-nums text-light-on-surface inline-block mt-xs"
+                className="font-mono text-body-lg tabular-nums text-light-on-surface inline-block mt-1"
               >
                 {displayPhone}
               </span>
@@ -195,8 +195,8 @@ export function OtpVerificationPage() {
             </Alert>
           )}
 
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-lg">
-            <div className="flex flex-col gap-sm">
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
               <label
                 htmlFor="otp-0"
                 className="font-label text-label-lg text-light-on-surface text-center"
@@ -204,7 +204,7 @@ export function OtpVerificationPage() {
                 {t.otpLabel}
               </label>
 
-              <div dir="ltr" className="grid grid-cols-6 gap-sm">
+              <div dir="ltr" className="grid grid-cols-6 gap-2">
                 {digits.map((digit, idx) => (
                   <input
                     key={idx}
@@ -250,8 +250,8 @@ export function OtpVerificationPage() {
             </Button>
           </form>
 
-          <div className="flex flex-col items-center gap-sm pt-md border-t border-light-outline-variant/60">
-            <div className="flex items-center gap-xs flex-wrap justify-center">
+          <div className="flex flex-col items-center gap-2 pt-3 border-t border-light-outline-variant/60">
+            <div className="flex items-center gap-1 flex-wrap justify-center">
               <span className="font-body text-body-sm text-light-on-surface-variant">
                 {t.didNotReceive}
               </span>
@@ -270,7 +270,7 @@ export function OtpVerificationPage() {
                     <span>{t.resendIn}</span>{' '}
                     <span
                       dir="ltr"
-                      className="font-mono tabular-nums inline-block mx-xs"
+                      className="font-mono tabular-nums inline-block mx-1"
                     >
                       {formattedCountdown}
                     </span>
@@ -285,7 +285,7 @@ export function OtpVerificationPage() {
               to="/details"
               variant="tertiary"
               size="compact"
-              className="min-h-0 py-xs"
+              className="min-h-0 py-1"
             >
               {t.changePhone}
             </ButtonLink>

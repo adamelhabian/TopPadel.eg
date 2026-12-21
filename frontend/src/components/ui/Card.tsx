@@ -10,9 +10,9 @@ interface CardProps {
 
 const variantClasses: Record<CardVariant, string> = {
   elevated:
-    'bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl shadow-sm',
+    'bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm',
   outlined:
-    'bg-light-surface-container-low border border-light-outline-variant rounded-md p-lg',
+    'bg-light-surface-container-low border border-light-outline-variant rounded-md p-4',
 }
 
 export function Card({

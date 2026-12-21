@@ -42,8 +42,8 @@ export function HoldCountdownBanner({
 
   if (variant === 'compact') {
     return (
-      <section className="bg-light-warning-container border border-light-warning/30 rounded-lg p-md flex items-center justify-between gap-md text-light-on-warning-container">
-        <div className="flex items-center gap-sm min-w-0">
+      <section className="bg-light-warning-container border border-light-warning/30 rounded-lg p-3 flex items-center justify-between gap-3 text-light-on-warning-container">
+        <div className="flex items-center gap-2 min-w-0">
           <Timer className="w-5 h-5 shrink-0" aria-hidden="true" />
           <span className="font-body text-body-md">
             {expired
@@ -57,7 +57,7 @@ export function HoldCountdownBanner({
         </div>
         <span
           dir="ltr"
-          className="px-md py-xs rounded-full bg-light-surface-container-lowest font-mono text-title-md tabular-nums font-bold shrink-0"
+          className="px-3 py-1 rounded-full bg-light-surface-container-lowest font-mono text-title-md tabular-nums font-bold shrink-0"
         >
           {timerLabel}
         </span>
@@ -66,9 +66,9 @@ export function HoldCountdownBanner({
   }
 
   return (
-    <section className="bg-light-warning-container border border-light-warning/30 rounded-lg p-lg flex flex-col gap-sm text-light-on-warning-container">
-      <div className="flex items-center justify-between gap-sm">
-        <div className="flex items-center gap-xs">
+    <section className="bg-light-warning-container border border-light-warning/30 rounded-lg p-4 flex flex-col gap-2 text-light-on-warning-container">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1">
           <Timer className="w-5 h-5 shrink-0" aria-hidden="true" />
           <span className="font-headline text-title-md">
             {lang === 'ar' ? 'حجز مؤقت للمعاد' : 'Temporary 10-Minute Hold'}
@@ -76,7 +76,7 @@ export function HoldCountdownBanner({
         </div>
         <span
           dir="ltr"
-          className="px-md py-xs rounded-full bg-light-surface-container-lowest text-light-on-warning-container font-mono text-title-md tabular-nums font-bold shrink-0"
+          className="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-warning-container font-mono text-title-md tabular-nums font-bold shrink-0"
         >
           {timerLabel}
         </span>

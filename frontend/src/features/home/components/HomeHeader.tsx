@@ -20,14 +20,14 @@ export function HomeHeader({ copy }: HomeHeaderProps) {
 
   return (
     <header className="sticky top-0 z-30 w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
-      <div className="max-w-6xl mx-auto px-lg sm:px-xl py-md flex items-center justify-between gap-md">
-        <a href="#top" className="py-xs px-sm rounded-md inline-flex items-center shrink-0">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <a href="#top" className="py-1 px-2 rounded-md inline-flex items-center shrink-0">
           <BrandLogo imgClassName="h-10 sm:h-12 w-auto object-contain" />
         </a>
 
         <nav
           aria-label={copy.navMainAriaLabel}
-          className="hidden md:flex items-center gap-xl"
+          className="hidden md:flex items-center gap-6"
         >
           <a
             href="#court-info"
@@ -55,7 +55,7 @@ export function HomeHeader({ copy }: HomeHeaderProps) {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-sm shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <LanguageToggle />
 
           <ButtonLink
@@ -86,33 +86,33 @@ export function HomeHeader({ copy }: HomeHeaderProps) {
       {menuOpen && (
         <nav
           aria-label={copy.navMobileAriaLabel}
-          className="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-lg py-md flex flex-col gap-sm"
+          className="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 flex flex-col gap-2"
         >
           <a
             href="#court-info"
             onClick={closeMenu}
-            className="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+            className="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navCourt}
           </a>
           <a
             href="#pricing"
             onClick={closeMenu}
-            className="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+            className="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navPricing}
           </a>
           <a
             href="#how-it-works"
             onClick={closeMenu}
-            className="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+            className="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navHow}
           </a>
           <Link
             to="/account"
             onClick={closeMenu}
-            className="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+            className="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navMyBookings}
           </Link>

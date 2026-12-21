@@ -13,10 +13,10 @@ export function UtilityBar({ backTo, backLabel }: UtilityBarProps) {
   const BackIcon = isRtl ? ArrowRight : ArrowLeft
 
   return (
-    <header className="flex items-center justify-between gap-md">
+    <header className="flex items-center justify-between gap-3">
       <Link
         to={backTo}
-        className="inline-flex items-center gap-xs text-light-primary hover:underline font-label text-label-md"
+        className="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md"
       >
         <BackIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>{backLabel}</span>

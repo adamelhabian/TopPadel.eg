@@ -22,7 +22,7 @@ export function SplashPage() {
   }, [navigate])
 
   return (
-    <main className="w-full min-h-screen bg-light-surface-container-lowest flex items-center justify-center px-xl overflow-hidden">
+    <main className="w-full min-h-screen bg-light-surface-container-lowest flex items-center justify-center px-6 overflow-hidden">
       <img
         src={logoUrl}
         alt="TopPadel"

@@ -201,23 +201,23 @@ export function BookingTrackingPage() {
         rightSlot={
           <Link
             to="/account"
-            className="px-md py-sm rounded-md text-light-primary hover:underline font-label text-label-md"
+            className="px-3 py-2 rounded-md text-light-primary hover:underline font-label text-label-md"
           >
             {t.myAccount}
           </Link>
         }
       />
 
-      <main className="flex-1 w-full max-w-2xl mx-auto px-lg sm:px-xl py-xl flex flex-col gap-lg">
+      <main className="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4">
         {!booking ? (
-          <Card className="flex flex-col items-center text-center gap-md">
+          <Card className="flex flex-col items-center text-center gap-3">
             <h1 className="font-headline text-title-lg text-light-on-surface">
               {t.emptyTitle}
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
               {t.emptyDesc}
             </p>
-            <div className="flex flex-wrap justify-center gap-sm pt-sm">
+            <div className="flex flex-wrap justify-center gap-2 pt-2">
               <ButtonLink to="/booking" variant="primary">
                 {t.bookNew}
               </ButtonLink>
@@ -234,10 +234,10 @@ export function BookingTrackingPage() {
               const copyStatus = meta[lang]
               return (
                 <section
-                  className={`rounded-lg p-xl border flex items-start gap-md ${meta.bannerClass}`}
+                  className={`rounded-lg p-6 border flex items-start gap-3 ${meta.bannerClass}`}
                 >
                   {meta.icon}
-                  <div className="flex flex-col gap-xs">
+                  <div className="flex flex-col gap-1">
                     <span className="font-label text-label-md">
                       {copyStatus.badge}
                     </span>
@@ -251,8 +251,8 @@ export function BookingTrackingPage() {
             })()}
 
             {/* Booking Details Card */}
-            <Card className="flex flex-col gap-lg">
-              <header className="flex items-center justify-between gap-sm border-b border-light-outline-variant pb-md">
+            <Card className="flex flex-col gap-4">
+              <header className="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
                 <div className="flex flex-col">
                   <span className="font-label text-label-sm text-light-on-surface-variant">
                     {t.refTitle}
@@ -267,8 +267,8 @@ export function BookingTrackingPage() {
                 <Badge variant="primary">{booking.courtName}</Badge>
               </header>
 
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-md text-body-md font-body">
-                <div className="flex flex-col gap-xs p-md rounded-md bg-light-surface-container-low">
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-md font-body">
+                <div className="flex flex-col gap-1 p-3 rounded-md bg-light-surface-container-low">
                   <dt className="text-label-sm font-label text-light-on-surface-variant">
                     {t.dateLabel}
                   </dt>
@@ -281,7 +281,7 @@ export function BookingTrackingPage() {
                   </dd>
                 </div>
 
-                <div className="flex flex-col gap-xs p-md rounded-md bg-light-surface-container-low">
+                <div className="flex flex-col gap-1 p-3 rounded-md bg-light-surface-container-low">
                   <dt className="text-label-sm font-label text-light-on-surface-variant">
                     {t.durationLabel}
                   </dt>
@@ -290,7 +290,7 @@ export function BookingTrackingPage() {
                   </dd>
                 </div>
 
-                <div className="flex flex-col gap-xs p-md rounded-md bg-light-surface-container-low">
+                <div className="flex flex-col gap-1 p-3 rounded-md bg-light-surface-container-low">
                   <dt className="text-label-sm font-label text-light-on-surface-variant">
                     {booking.status === 'review'
                       ? t.depositPendingLabel
@@ -312,7 +312,7 @@ export function BookingTrackingPage() {
                   </dd>
                 </div>
 
-                <div className="flex flex-col gap-xs p-md rounded-md bg-light-surface-container-low">
+                <div className="flex flex-col gap-1 p-3 rounded-md bg-light-surface-container-low">
                   <dt className="text-label-sm font-label text-light-on-surface-variant">
                     {t.remainingLabel}
                   </dt>
@@ -325,8 +325,8 @@ export function BookingTrackingPage() {
                 </div>
               </dl>
 
-              <div className="flex flex-col gap-sm pt-md border-t border-light-outline-variant">
-                <div className="flex items-start gap-sm">
+              <div className="flex flex-col gap-2 pt-3 border-t border-light-outline-variant">
+                <div className="flex items-start gap-2">
                   <MapPin
                     className="w-5 h-5 text-light-primary shrink-0 mt-0.5"
                     aria-hidden="true"
@@ -342,7 +342,7 @@ export function BookingTrackingPage() {
                     </span>
                   </div>
                 </div>
-                <div className="flex items-start gap-sm">
+                <div className="flex items-start gap-2">
                   <Info
                     className="w-5 h-5 text-light-primary shrink-0 mt-0.5"
                     aria-hidden="true"
@@ -358,7 +358,7 @@ export function BookingTrackingPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-sm pt-xs">
+              <div className="flex flex-col sm:flex-row gap-2 pt-1">
                 {booking.status === 'pending' && (
                   <ButtonLink to="/payment" variant="primary" className="w-full">
                     {lang === 'ar' ? 'استكمال الدفع' : 'Complete Payment'}

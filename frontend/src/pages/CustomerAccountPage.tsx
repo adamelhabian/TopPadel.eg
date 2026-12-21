@@ -171,10 +171,10 @@ export function CustomerAccountPage() {
         }
       />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-lg sm:px-xl py-xl flex flex-col gap-xl">
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
         {/* Profile Summary Card */}
-        <Card className="shadow-none flex flex-wrap items-center justify-between gap-lg">
-          <div className="flex items-center gap-md">
+        <Card className="shadow-none flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-title-lg shrink-0">
               {avatarInitial}
             </div>
@@ -201,7 +201,7 @@ export function CustomerAccountPage() {
         <nav
           role="tablist"
           aria-label={t.tabsAria}
-          className="flex flex-wrap gap-sm border-b border-light-outline-variant pb-sm"
+          className="flex flex-wrap gap-2 border-b border-light-outline-variant pb-2"
         >
           {tabs.map((tab) => {
             const active = activeTab === tab.id
@@ -212,7 +212,7 @@ export function CustomerAccountPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-md py-sm rounded-md font-label text-label-lg cursor-pointer transition-colors duration-state-change ${
+                className={`px-3 py-2 rounded-md font-label text-label-lg cursor-pointer transition-colors duration-state-change ${
                   active
                     ? 'bg-light-primary text-light-on-primary'
                     : 'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary'
@@ -226,9 +226,9 @@ export function CustomerAccountPage() {
 
         {/* Tab 1: Upcoming Bookings */}
         {activeTab === 'upcoming' && (
-          <section role="tabpanel" className="flex flex-col gap-md">
+          <section role="tabpanel" className="flex flex-col gap-3">
             {upcomingBookings.length === 0 ? (
-              <Card className="shadow-none text-center flex flex-col items-center gap-md">
+              <Card className="shadow-none text-center flex flex-col items-center gap-3">
                 <p className="font-body text-body-md text-light-on-surface-variant">
                   {t.emptyUpcoming}
                 </p>
@@ -240,10 +240,10 @@ export function CustomerAccountPage() {
               upcomingBookings.map((b) => (
                 <Card
                   key={b.id}
-                  className="shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-md"
+                  className="shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  <div className="flex flex-col gap-xs">
-                    <div className="flex items-center gap-sm flex-wrap">
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span
                         dir="ltr"
                         className="font-mono text-title-md tabular-nums font-bold text-light-on-surface"
@@ -252,7 +252,7 @@ export function CustomerAccountPage() {
                       </span>
                       <Badge
                         variant={BOOKING_BADGE_VARIANT[b.status]}
-                        className="px-sm text-label-sm"
+                        className="px-2 text-label-sm"
                       >
                         {t.bookingStatus[b.status]}
                       </Badge>
@@ -285,7 +285,7 @@ export function CustomerAccountPage() {
 
         {/* Tab 2: Booking History */}
         {activeTab === 'history' && (
-          <section role="tabpanel" className="flex flex-col gap-md">
+          <section role="tabpanel" className="flex flex-col gap-3">
             {historyBookings.length === 0 ? (
               <Card className="shadow-none text-center">
                 <p className="font-body text-body-md text-light-on-surface-variant">
@@ -296,10 +296,10 @@ export function CustomerAccountPage() {
               historyBookings.map((b) => (
                 <Card
                   key={b.id}
-                  className="shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-md"
+                  className="shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  <div className="flex flex-col gap-xs">
-                    <div className="flex items-center gap-sm flex-wrap">
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span
                         dir="ltr"
                         className="font-mono text-title-md tabular-nums font-bold text-light-on-surface"
@@ -308,7 +308,7 @@ export function CustomerAccountPage() {
                       </span>
                       <Badge
                         variant={BOOKING_BADGE_VARIANT[b.status]}
-                        className="px-sm text-label-sm"
+                        className="px-2 text-label-sm"
                       >
                         {t.bookingStatus[b.status]}
                       </Badge>
@@ -337,7 +337,7 @@ export function CustomerAccountPage() {
 
         {/* Tab 3: Payment History */}
         {activeTab === 'payments' && (
-          <section role="tabpanel" className="flex flex-col gap-md">
+          <section role="tabpanel" className="flex flex-col gap-3">
             {payments.length === 0 ? (
               <Card className="shadow-none text-center">
                 <p className="font-body text-body-md text-light-on-surface-variant">
@@ -348,9 +348,9 @@ export function CustomerAccountPage() {
               payments.map((p) => (
                 <Card
                   key={p.id}
-                  className="shadow-none flex items-center justify-between gap-md flex-wrap"
+                  className="shadow-none flex items-center justify-between gap-3 flex-wrap"
                 >
-                  <div className="flex flex-col gap-xs">
+                  <div className="flex flex-col gap-1">
                     <span className="font-headline text-title-md text-light-on-surface">
                       {p.method === 'instapay' ? t.instapay : t.vodafoneCash} •{' '}
                       <span dir="ltr" className="font-mono tabular-nums">
@@ -364,7 +364,7 @@ export function CustomerAccountPage() {
                       {p.date} • Ref: {p.transactionRef}
                     </span>
                   </div>
-                  <div className="flex flex-col items-end gap-xs">
+                  <div className="flex flex-col items-end gap-1">
                     <span
                       dir="ltr"
                       className="font-mono text-title-md tabular-nums font-bold text-light-on-surface"
@@ -373,7 +373,7 @@ export function CustomerAccountPage() {
                     </span>
                     <Badge
                       variant={PAYMENT_BADGE_VARIANT[p.status]}
-                      className="px-sm text-label-sm"
+                      className="px-2 text-label-sm"
                     >
                       {t.paymentStatus[p.status]}
                     </Badge>
@@ -386,11 +386,11 @@ export function CustomerAccountPage() {
 
         {/* Tab 4: Security & Account Settings */}
         {activeTab === 'settings' && (
-          <Card className="shadow-none flex flex-col gap-lg">
+          <Card className="shadow-none flex flex-col gap-4">
             <h2 className="font-headline text-title-lg text-light-on-surface">
               {t.secTitle}
             </h2>
-            <div className="flex flex-wrap items-center justify-between gap-md py-sm border-b border-light-outline-variant/60">
+            <div className="flex flex-wrap items-center justify-between gap-3 py-2 border-b border-light-outline-variant/60">
               <div className="flex flex-col">
                 <span className="font-label text-label-lg text-light-on-surface">
                   {t.sessionLabel}
@@ -404,7 +404,7 @@ export function CustomerAccountPage() {
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="px-md py-sm rounded-md border border-light-error/40 text-light-error font-label text-label-md hover:bg-light-error-container/40 cursor-pointer transition-colors duration-state-change"
+                  className="px-3 py-2 rounded-md border border-light-error/40 text-light-error font-label text-label-md hover:bg-light-error-container/40 cursor-pointer transition-colors duration-state-change"
                 >
                   {t.signOut}
                 </button>

@@ -190,7 +190,7 @@ export function UploadProofPage() {
         logoHeightClass="h-9"
       />
 
-      <main className="flex-1 w-full max-w-2xl mx-auto px-lg sm:px-xl py-xl flex flex-col gap-lg">
+      <main className="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4">
         {!isSubmitted && (
           <>
             <HoldCountdownBanner
@@ -200,7 +200,7 @@ export function UploadProofPage() {
             />
             {holdExpired && (
               <Alert variant="error">
-                <div className="flex flex-wrap items-center justify-between gap-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span>
                     {lang === 'ar'
                       ? 'انتهت مهلة الحجز المؤقت قبل إرسال الإيصال. من فضلك ارجع لاختيار معاد جديد.'
@@ -219,8 +219,8 @@ export function UploadProofPage() {
           </>
         )}
 
-        <Card className="flex flex-col gap-lg">
-          <header className="flex flex-col gap-xs">
+        <Card className="flex flex-col gap-4">
+          <header className="flex flex-col gap-1">
             <h1 className="font-headline text-headline-lg-mobile text-light-on-surface">
               {t.heading}
             </h1>
@@ -230,7 +230,7 @@ export function UploadProofPage() {
           </header>
 
           {/* Expected Deposit Summary */}
-          <div className="flex items-center justify-between gap-sm p-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <div className="flex items-center justify-between gap-2 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
             <span className="font-label text-label-md text-light-on-surface-variant">
               {t.expectedLabel}
             </span>
@@ -254,7 +254,7 @@ export function UploadProofPage() {
                 />
               }
             >
-              <div className="flex flex-col gap-xs">
+              <div className="flex flex-col gap-1">
                 <span className="font-headline text-title-md">
                   {t.uploadingTitle}
                 </span>
@@ -273,7 +273,7 @@ export function UploadProofPage() {
                 />
               }
             >
-              <div className="flex flex-col gap-xs">
+              <div className="flex flex-col gap-1">
                 <span className="font-headline text-title-md">
                   {t.submittedTitle}
                 </span>
@@ -284,11 +284,11 @@ export function UploadProofPage() {
 
           {/* Upload Dropzone */}
           {!draft.receiptFileName && !isSubmitted && (
-            <div className="border-2 border-dashed border-light-outline-variant rounded-lg p-xl bg-light-surface-container-low flex flex-col items-center gap-md text-center">
+            <div className="border-2 border-dashed border-light-outline-variant rounded-lg p-6 bg-light-surface-container-low flex flex-col items-center gap-3 text-center">
               <div className="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
                 <Camera className="w-6 h-6" aria-hidden="true" />
               </div>
-              <div className="flex flex-col gap-xs">
+              <div className="flex flex-col gap-1">
                 <span className="font-headline text-title-md text-light-on-surface">
                   {t.dropTitle}
                 </span>
@@ -296,7 +296,7 @@ export function UploadProofPage() {
                   {t.dropHint}
                 </span>
               </div>
-              <label className="inline-flex items-center justify-center gap-sm min-h-10 px-lg py-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary text-light-on-surface font-label text-label-md cursor-pointer transition-colors duration-state-change">
+              <label className="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary text-light-on-surface font-label text-label-md cursor-pointer transition-colors duration-state-change">
                 <ImageIcon
                   className="w-4 h-4 text-light-primary shrink-0"
                   aria-hidden="true"
@@ -315,12 +315,12 @@ export function UploadProofPage() {
 
           {/* Image Preview */}
           {draft.receiptFileName && !isSubmitted && (
-            <div className="border border-light-outline-variant rounded-lg p-md bg-light-surface-container-low flex flex-col gap-md">
-              <div className="flex items-center justify-between gap-sm">
+            <div className="border border-light-outline-variant rounded-lg p-3 bg-light-surface-container-low flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-label text-label-md text-light-on-surface">
                   {t.previewLabel}
                 </span>
-                <div className="flex items-center gap-sm">
+                <div className="flex items-center gap-2">
                   <label className="font-label text-label-md text-light-primary hover:underline cursor-pointer">
                     <span>{t.replace}</span>
                     <input
@@ -341,7 +341,7 @@ export function UploadProofPage() {
                 </div>
               </div>
 
-              <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-md flex flex-col items-center justify-center gap-sm text-light-on-surface-variant overflow-hidden">
+              <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col items-center justify-center gap-2 text-light-on-surface-variant overflow-hidden">
                 {draft.receiptPreviewUrl ? (
                   <img
                     src={draft.receiptPreviewUrl}
@@ -387,7 +387,7 @@ export function UploadProofPage() {
           )}
 
           {isSubmitted && (
-            <div className="flex flex-col sm:flex-row gap-sm">
+            <div className="flex flex-col sm:flex-row gap-2">
               <Button
                 type="button"
                 onClick={() => navigate(`/tracking/${submittedBookingId}`)}

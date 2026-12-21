@@ -16,8 +16,8 @@ const variantClasses: Record<ButtonVariant, string> = {
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  default: 'gap-sm min-h-12 px-xl py-md rounded-md text-label-lg',
-  compact: 'gap-xs min-h-10 px-lg py-sm rounded-md text-label-md',
+  default: 'gap-2 min-h-12 px-6 py-3 rounded-md text-label-lg',
+  compact: 'gap-1 min-h-10 px-4 py-2 rounded-md text-label-md',
 }
 
 function getButtonClasses(

@@ -113,16 +113,16 @@ export function CustomerDetailsPage() {
   }
 
   return (
-    <div className="min-h-screen w-full flex flex-col justify-between px-lg py-xl max-w-md mx-auto">
+    <div className="min-h-screen w-full flex flex-col justify-between px-4 py-6 max-w-md mx-auto">
       <UtilityBar backTo="/home" backLabel={t.backHome} />
 
-      <main className="my-xl flex flex-col gap-lg">
-        <Card className="flex flex-col gap-xl">
-          <div className="py-md px-lg flex justify-center">
+      <main className="my-6 flex flex-col gap-4">
+        <Card className="flex flex-col gap-6">
+          <div className="py-3 px-4 flex justify-center">
             <BrandLogo imgClassName="h-20 w-auto object-contain" />
           </div>
 
-          <header className="flex flex-col gap-xs text-center">
+          <header className="flex flex-col gap-1 text-center">
             <h1 className="font-headline text-headline-lg-mobile text-light-on-surface text-balance">
               {t.heading}
             </h1>
@@ -131,7 +131,7 @@ export function CustomerDetailsPage() {
             </p>
           </header>
 
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-lg">
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
             <InputField
               id="nameInput"
               name="fullName"

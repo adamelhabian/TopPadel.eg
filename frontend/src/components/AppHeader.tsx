@@ -28,19 +28,19 @@ export function AppHeader({
   return (
     <header className="sticky top-0 z-30 w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div
-        className={`${maxWidthClass} mx-auto px-lg sm:px-xl py-md flex items-center justify-between gap-md`}
+        className={`${maxWidthClass} mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3`}
       >
-        <div className="flex items-center gap-sm sm:gap-md min-w-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {backTo && backLabel && (
             <Link
               to={backTo}
-              className="inline-flex items-center gap-xs text-light-primary hover:underline font-label text-label-md shrink-0"
+              className="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md shrink-0"
             >
               <BackIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{backLabel}</span>
             </Link>
           )}
-          <Link to="/home" className="py-xs px-xs rounded-md inline-flex items-center shrink-0">
+          <Link to="/home" className="py-1 px-1 rounded-md inline-flex items-center shrink-0">
             <BrandLogo imgClassName={`${logoHeightClass} w-auto object-contain`} />
           </Link>
           {title && (
@@ -50,7 +50,7 @@ export function AppHeader({
           )}
         </div>
 
-        <div className="flex items-center gap-sm shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {rightSlot}
           <LanguageToggle />
         </div>
