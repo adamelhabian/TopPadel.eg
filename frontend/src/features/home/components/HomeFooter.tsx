@@ -9,9 +9,11 @@ interface HomeFooterProps {
   copy: HomeCopy
 }
 
+// Shared dark footer used by C1 (Home) and C1.1 (Learn Padel).
 export function HomeFooter({ copy }: HomeFooterProps) {
   const { customer } = useCustomerFlow()
   const { lang } = useLanguage()
+  // Toggle inline placeholder notice for Privacy Policy & Terms.
   const [privacyNotice, setPrivacyNotice] = useState(false)
   const bookRoute = customer?.verified ? '/booking' : '/details'
   return (

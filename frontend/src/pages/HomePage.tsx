@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import {
   Activity,
   Calendar,
@@ -6,8 +7,10 @@ import {
   ExternalLink,
   Landmark,
   MapPin,
+  Play,
+  PlayCircle,
 } from 'lucide-react'
-import heroCourtImg from '../assets/padel-court-hero.jpg'
+import heroCourtImg from '../assets/newCourtImg.jpg'
 import { AnchorButton, ButtonLink } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { useCustomerFlow } from '../context/customerFlow'
@@ -20,6 +23,7 @@ export function HomePage() {
   const { lang } = useLanguage()
   const { customer } = useCustomerFlow()
   const copy = homeContent[lang]
+  // Verified customers skip details/OTP and go straight to booking.
   const bookRoute = customer?.verified ? '/booking' : '/details'
 
   useEffect(() => {
@@ -77,6 +81,52 @@ export function HomePage() {
                 />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Learn Padel Educational Section (links to C1.1) */}
+        <section
+          aria-labelledby="learnPadelHeading"
+          className="w-full bg-light-surface border-b border-light-outline-variant"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+            <Link
+              to="/learn-padel"
+              className="group block bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/50 rounded-lg p-4 sm:p-6 shadow-sm hover:shadow-md transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div className="md:col-span-7 flex flex-col gap-2 items-start">
+                  <h2
+                    id="learnPadelHeading"
+                    className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface"
+                  >
+                    {copy.learnHeading}
+                  </h2>
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+                    {copy.learnDesc}
+                  </p>
+                  <span className="mt-1 inline-flex items-center justify-center gap-1 min-h-10 px-4 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant group-hover:bg-light-primary group-hover:text-light-on-primary group-hover:border-light-primary text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                    <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{copy.learnCta}</span>
+                  </span>
+                </div>
+
+                <div className="md:col-span-5 w-full">
+                  <div className="relative rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low aspect-video">
+                    <img
+                      src="https://img.youtube.com/vi/ssWQildTr3c/hqdefault.jpg"
+                      alt={copy.learnImageAlt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-state-change"
+                    />
+                    <div className="absolute inset-0 bg-light-secondary/30 group-hover:bg-light-secondary/20 transition-colors duration-state-change flex items-center justify-center">
+                      <span className="w-12 h-12 rounded-full bg-light-surface-container-lowest/95 text-light-primary shadow-md flex items-center justify-center">
+                        <Play className="w-6 h-6 fill-current" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Link>
           </div>
         </section>
 

@@ -11,38 +11,40 @@ interface HomeHeaderProps {
   copy: HomeCopy
 }
 
+// Shared sticky navigation bar used by C1 (Home) and C1.1 (Learn Padel).
 export function HomeHeader({ copy }: HomeHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const { customer } = useCustomerFlow()
   const bookRoute = customer?.verified ? '/booking' : '/details'
 
+  // Close the mobile navigation drawer after selecting a link.
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <header className="sticky top-0 z-30 w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-        <a href="#top" className="py-1 px-2 rounded-md inline-flex items-center shrink-0">
+        <Link to="/home#top" className="py-1 px-2 rounded-md inline-flex items-center shrink-0">
           <BrandLogo imgClassName="h-10 sm:h-12 w-auto object-contain" />
-        </a>
+        </Link>
 
         <nav
           aria-label={copy.navMainAriaLabel}
           className="hidden md:flex items-center gap-6"
         >
           <a
-            href="#court-info"
+            href="/home#court-info"
             className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navCourt}
           </a>
           <a
-            href="#pricing"
+            href="/home#pricing"
             className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navPricing}
           </a>
           <a
-            href="#how-it-works"
+            href="/home#how-it-works"
             className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navHow}
@@ -89,21 +91,21 @@ export function HomeHeader({ copy }: HomeHeaderProps) {
           className="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 flex flex-col gap-2"
         >
           <a
-            href="#court-info"
+            href="/home#court-info"
             onClick={closeMenu}
             className="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navCourt}
           </a>
           <a
-            href="#pricing"
+            href="/home#pricing"
             onClick={closeMenu}
             className="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
           >
             {copy.navPricing}
           </a>
           <a
-            href="#how-it-works"
+            href="/home#how-it-works"
             onClick={closeMenu}
             className="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
           >
