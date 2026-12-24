@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Plus, Search, SearchX, X } from 'lucide-react'
 import { useLanguage } from '../../../context/language'
 import { AdminLayout } from '../components/AdminLayout'
@@ -30,6 +31,7 @@ const BOOKINGS_DATA: BookingRow[] = [
 ]
 
 export function BookingManagementPage() {
+  const navigate = useNavigate()
   const { lang } = useLanguage()
   const isAr = lang === 'ar'
   const [search, setSearch] = useState('')
@@ -91,6 +93,7 @@ export function BookingManagementPage() {
 
         <button
           type="button"
+          onClick={() => navigate('/owner/bookings/new')}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-dark cursor-pointer"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
