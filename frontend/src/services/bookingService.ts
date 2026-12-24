@@ -1,3 +1,4 @@
+// Mock booking availability, overlap prevention, and payment-proof submission service.
 import { CLUB_CONFIG } from '../config/clubConfig'
 import type {
   BookingRecord,

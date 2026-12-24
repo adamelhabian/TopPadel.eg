@@ -1,5 +1,9 @@
 import type { Court } from '../types/customer'
 
+/**
+ * Central club configuration for pricing, operating hours, hold duration,
+ * and placeholder payment/venue details (to be replaced by backend config).
+ */
 export const CLUB_CONFIG = {
   brandName: 'TopPadel',
   locationFooter: 'TopPadel Court • Zifta, El Gharbia',

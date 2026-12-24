@@ -1,3 +1,4 @@
+// Frontend-only auth helpers for Egyptian mobile validation, masking, and mock SMS OTP.
 import type { CustomerProfile } from '../types/customer'
 
 export interface SendOtpResult {
