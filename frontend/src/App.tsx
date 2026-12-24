@@ -15,6 +15,7 @@ import { AdminLoginPage } from './features/admin/pages/AdminLoginPage'
 import { AdminMfaPage } from './features/admin/pages/AdminMfaPage'
 import { AdminOverviewPage } from './features/admin/pages/AdminOverviewPage'
 import { BookingManagementPage } from './features/admin/pages/BookingManagementPage'
+import { ManualBookingPage } from './features/admin/pages/ManualBookingPage'
 import { CalendarSchedulePage } from './features/admin/pages/CalendarSchedulePage'
 import { PaymentVerificationPage } from './features/admin/pages/PaymentVerificationPage'
 import { PricingHoursPage } from './features/admin/pages/PricingHoursPage'
@@ -52,6 +53,7 @@ export function App() {
             <Route path="/owner/mfa" element={<AdminMfaPage />} />
             <Route path="/owner" element={<AdminOverviewPage />} />
             <Route path="/owner/bookings" element={<BookingManagementPage />} />
+            <Route path="/owner/bookings/new" element={<ManualBookingPage />} />
             <Route path="/owner/calendar" element={<CalendarSchedulePage />} />
             <Route path="/owner/payments" element={<PaymentVerificationPage />} />
             <Route path="/owner/pricing" element={<PricingHoursPage />} />
