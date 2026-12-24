@@ -75,6 +75,7 @@ const copy = {
   },
 }
 
+// C5 — Payment receipt upload; moves booking to manual review without auto-approving.
 export function UploadProofPage() {
   const { lang } = useLanguage()
   const t = copy[lang]

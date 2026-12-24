@@ -15,6 +15,15 @@ export interface HomeCopy {
   ctaBookNow: string
   ctaHow: string
   heroImageAlt: string
+  learnHeading: string
+  learnDesc: string
+  learnCta: string
+  learnImageAlt: string
+  learnPageTitle: string
+  learnPageSubtitle: string
+  learnVideoAriaLabel: string
+  learnBelowVideoCopy: string
+  learnCtaBookCourt: string
   venueHeading: string
   venueSubheading: string
   locTitle: string
@@ -72,6 +81,15 @@ export const homeContent: Record<Language, HomeCopy> = {
     ctaBookNow: 'احجز ملعب دلوقتي',
     ctaHow: 'إزاي الحجز بيتم؟',
     heroImageAlt: 'ملعب بادل احترافي في TopPadel',
+    learnHeading: 'اتعرف على قوانين اللعبة',
+    learnDesc: 'أول مرة تلعب بادل؟ اتفرج على الفيديو واتعرف على قوانين اللعبة وطريقة اللعب.',
+    learnCta: 'اتعلم أكتر',
+    learnImageAlt: 'فيديو تعريفي لقوانين لعبة البادل',
+    learnPageTitle: 'TopPadel — اتعرف على قوانين اللعبة',
+    learnPageSubtitle: 'كل اللي محتاج تعرفه عن قوانين البادل وطريقة اللعب قبل ما تنزل الملعب.',
+    learnVideoAriaLabel: 'مشاهدة فيديو قوانين البادل على يوتيوب',
+    learnBelowVideoCopy: 'كده بقيت جاهز تبدأ! اتعرف على اللعبة، جهز مضربك، واستمتع بأول ماتش بادل ليك.',
+    learnCtaBookCourt: 'احجز ملعبك',
     venueHeading: 'تفاصيل النادي والملعب',
     venueSubheading: 'كل المعلومات الأساسية اللي محتاج تعرفها قبل ما تحجز معادك.',
     locTitle: 'الموقع',
@@ -144,6 +162,17 @@ export const homeContent: Record<Language, HomeCopy> = {
     ctaBookNow: 'Book a Court',
     ctaHow: 'How booking works',
     heroImageAlt: 'Professional padel court at TopPadel',
+    learnHeading: 'Learn How to Play Padel',
+    learnDesc: 'New to padel? Learn the rules and discover how to play before your first match.',
+    learnCta: 'Learn the Basics',
+    learnImageAlt: 'Introductory video explaining padel rules',
+    learnPageTitle: 'TopPadel — Learn How to Play Padel',
+    learnPageSubtitle:
+      'Everything you need to know about padel rules and how to play before stepping onto the court.',
+    learnVideoAriaLabel: 'Watch padel rules video on YouTube',
+    learnBelowVideoCopy:
+      "Now you're ready to get started! Learn the basics, grab your racket, and enjoy your first padel match.",
+    learnCtaBookCourt: 'Book Your Court',
     venueHeading: 'Venue & Court Details',
     venueSubheading: 'Everything you need to know before picking your time slot.',
     locTitle: 'Location',

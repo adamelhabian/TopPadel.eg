@@ -96,6 +96,7 @@ const copy = {
 
 const DURATIONS: Array<1 | 2 | 3> = [1, 2, 3]
 
+// C3 — Court, date, duration, and time-slot selection with 10-minute hold countdown.
 export function BookingPage() {
   const { lang } = useLanguage()
   const t = copy[lang]

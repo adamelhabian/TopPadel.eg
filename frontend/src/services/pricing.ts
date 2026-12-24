@@ -1,3 +1,4 @@
+// Calculates hourly Off-Peak/Peak rates, deposit percentage, and remaining venue balance.
 import { CLUB_CONFIG } from '../config/clubConfig'
 import type { BookingPricing, PriceBreakdownLine, PricePeriod } from '../types/customer'
 

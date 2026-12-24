@@ -177,6 +177,7 @@ const copy = {
   },
 }
 
+// C6 — Booking confirmation and live status tracking across all 7 lifecycle states.
 export function BookingTrackingPage() {
   const { lang } = useLanguage()
   const t = copy[lang]

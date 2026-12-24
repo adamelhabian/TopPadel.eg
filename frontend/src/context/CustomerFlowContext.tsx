@@ -1,3 +1,4 @@
+// Manages customer registration, OTP verification, booking draft, and 10-minute hold state in sessionStorage.
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { CLUB_CONFIG } from '../config/clubConfig'
 import {

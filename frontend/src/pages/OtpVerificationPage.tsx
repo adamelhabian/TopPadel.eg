@@ -57,6 +57,9 @@ const copy = {
 
 type OtpBannerState = 'none' | 'invalid' | 'resent'
 
+/**
+ * C2.1 — 6-digit SMS OTP verification screen with paste, backspace, and resend countdown.
+ */
 export function OtpVerificationPage() {
   const { lang } = useLanguage()
   const t = copy[lang]

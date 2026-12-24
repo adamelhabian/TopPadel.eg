@@ -1,8 +1,12 @@
+// Persists AR/EN language selection in localStorage and updates document dir (rtl/ltr).
 import { useEffect, useState, type ReactNode } from 'react'
 import { LanguageContext, type Language } from './language'
 
 const LANG_STORAGE_KEY = 'toppadel_lang'
 
+/**
+ * Reads the persisted language preference from localStorage, defaulting to Arabic ('ar').
+ */
 function getInitialLanguage(): Language {
   try {
     const saved = localStorage.getItem(LANG_STORAGE_KEY)
