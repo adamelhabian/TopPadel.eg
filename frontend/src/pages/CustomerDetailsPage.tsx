@@ -59,6 +59,10 @@ interface FieldErrors {
   email?: string
 }
 
+/**
+ * C2 — Quick customer registration before SMS OTP verification.
+ * Validates Egyptian mobile numbers (11 digits starting with 010/011/012/015).
+ */
 export function CustomerDetailsPage() {
   const { lang } = useLanguage()
   const t = copy[lang]

@@ -65,6 +65,7 @@ const copy = {
   },
 }
 
+// C4 — Deposit transfer instructions (InstaPay / Vodafone Cash) with copyable account details.
 export function PaymentPage() {
   const { lang } = useLanguage()
   const t = copy[lang]

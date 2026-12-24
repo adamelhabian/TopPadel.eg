@@ -122,6 +122,7 @@ const PAYMENT_BADGE_VARIANT: Record<
 
 const UPCOMING_STATUSES: BookingStatus[] = ['pending', 'review', 'confirmed']
 
+// C7 — Customer account hub for upcoming bookings, history, payment records, and sign-out.
 export function CustomerAccountPage() {
   const { lang } = useLanguage()
   const t = copy[lang]

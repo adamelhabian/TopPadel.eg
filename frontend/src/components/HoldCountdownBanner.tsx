@@ -15,6 +15,10 @@ function formatRemaining(ms: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
+/**
+ * Displays the live 10-minute booking hold countdown across C3, C4, and C5.
+ * Triggers `onExpire` once `expiresAt` is reached so the UI can release/reset the hold.
+ */
 export function HoldCountdownBanner({
   expiresAt,
   variant = 'full',

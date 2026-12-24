@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import logoUrl from '../assets/toppadel-logo.png'
 
+// Matches the CSS splashLogoSequence animation duration before redirecting to Home.
 const SPLASH_DURATION_MS = 2300
 
 export function SplashPage() {
